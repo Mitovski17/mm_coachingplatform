@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, FocusEvent, InputHTMLAttributes, TextareaH
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { uploadStandalonePhoto } from '@/app/client/progress/progress-actions'
+import { compressImage } from '@/lib/compress-image'
 import { completeOnboarding } from './actions'
 
 const TOTAL_STEPS = 7
@@ -471,9 +472,9 @@ export default function OnboardingPage() {
     if (finalClientId && finalWorkspaceId) {
       const uploads = [frontFile, sideFile, backFile].filter(Boolean) as File[]
       await Promise.allSettled(
-        uploads.map((file) => {
+        uploads.map(async (file) => {
           const fd = new FormData()
-          fd.append('file', file)
+          fd.append('file', await compressImage(file))
           fd.append('clientId', finalClientId)
           fd.append('workspaceId', finalWorkspaceId)
           return uploadStandalonePhoto(fd)

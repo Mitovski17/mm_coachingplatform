@@ -7,6 +7,7 @@ import type { ProgressData, WeightDataPoint } from './progress-actions'
 import { uploadStandalonePhoto, saveClientWeight } from './progress-actions'
 import { useLanguage, type Translations } from '@/lib/i18n'
 import { normalizeDecimalInput } from '@/lib/numeric-input'
+import { compressImage } from '@/lib/compress-image'
 import HeadlineMark from '@/components/client/HeadlineMark'
 
 type FilterKey = '4W' | '8W' | '12W' | 'All'
@@ -215,7 +216,7 @@ export default function ProgressClient({ data }: { data: ProgressData }) {
     setUploadError(null)
     try {
       const fd = new FormData()
-      fd.append('file', uploadFile)
+      fd.append('file', await compressImage(uploadFile))
       fd.append('clientId', clientId)
       fd.append('workspaceId', workspaceId)
       await uploadStandalonePhoto(fd)
@@ -452,7 +453,7 @@ export default function ProgressClient({ data }: { data: ProgressData }) {
               style={{ backgroundColor: 'var(--color-surface-2)', border: '1px solid var(--color-border)', borderRadius: 'var(--cx-r-md)', aspectRatio: '3 / 4', overflow: 'hidden', position: 'relative' }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.url} alt={`Progress photo ${p.date}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img loading="lazy" decoding="async" src={p.url} alt={`Progress photo ${p.date}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '6px 10px', background: 'linear-gradient(transparent, rgba(0,0,0,0.6))' }}>
                 <span style={{ fontSize: 11, color: '#fff', fontWeight: 500 }}>{p.date}</span>
               </div>

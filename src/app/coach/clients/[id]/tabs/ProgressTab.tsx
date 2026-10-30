@@ -394,6 +394,8 @@ export default function ProgressTab({
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={photo.url}
+                        loading="lazy"
+                        decoding="async"
                         alt="Progress"
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />

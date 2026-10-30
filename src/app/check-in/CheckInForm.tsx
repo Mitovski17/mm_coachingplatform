@@ -8,6 +8,7 @@ import { ensureDefaultTemplate, getClientByEmail, getPhotoUploadUrl, submitCheck
 import type { Question, ChoiceOption } from './actions'
 import { getSundayStart, getNextSundayMidnight, formatCountdown } from '@/lib/checkin-window'
 import { useLanguage, type Translations } from '@/lib/i18n'
+import { compressImage } from '@/lib/compress-image'
 
 // Map DB question ids to translation keys
 function getQLabel(id: string, fallback: string, t: Translations): string {
@@ -1124,8 +1125,10 @@ export default function CheckInForm() {
     let photoUploadFailures = 0
     if (photoFiles.length > 0) {
       const supabase = createClient()
-      for (const file of photoFiles) {
+      for (const original of photoFiles) {
         try {
+          // Smaller uploads also survive flaky in-app browser connections better
+          const file = await compressImage(original)
           const { token, path } = await getPhotoUploadUrl(workspaceId, clientId, file.name)
           const { error: uploadError } = await supabase.storage
             .from('progress-photos')

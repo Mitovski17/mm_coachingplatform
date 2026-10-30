@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Check, ChevronRight, Upload, X, Dumbbell, Salad, Layers, Users, UserPlus, Rocket } from 'lucide-react'
 import { completeCoachOnboarding, type CoachingFocus, type ClientCountRange } from '@/app/coach/onboarding/actions'
 import { uploadCoachAvatar, updateCoachProfile } from '@/app/coach/settings/actions'
+import { compressImage, AVATAR_MAX_EDGE } from '@/lib/compress-image'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -272,7 +273,7 @@ function Step2({
     setUploading(true)
     setError(null)
     const fd = new FormData()
-    fd.append('avatar', file)
+    fd.append('avatar', await compressImage(file, AVATAR_MAX_EDGE, 0.85))
     const result = await uploadCoachAvatar(fd)
     setUploading(false)
     if (result.error) { setError(result.error); return }

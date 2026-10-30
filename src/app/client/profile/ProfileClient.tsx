@@ -11,6 +11,7 @@ import { createClient } from '@/lib/supabase/client'
 import { updatePersonalInfo, uploadAvatar, sendFeedbackToCoach } from './actions'
 import { toast } from 'sonner'
 import { useLanguage, type Translations, type Lang } from '@/lib/i18n'
+import { compressImage, AVATAR_MAX_EDGE } from '@/lib/compress-image'
 import { useTheme } from '@/app/ThemeProvider'
 import HeadlineMark from '@/components/client/HeadlineMark'
 import Icon3D from '@/components/client/Icon3D'
@@ -347,7 +348,7 @@ function PersonalInfoPanel({ open, onBack, clientId, fullName, email, phone, ava
 
     setUploading(true)
     const fd = new FormData()
-    fd.append('avatar', file)
+    fd.append('avatar', await compressImage(file, AVATAR_MAX_EDGE, 0.85))
     const result = await uploadAvatar(fd)
     setUploading(false)
 

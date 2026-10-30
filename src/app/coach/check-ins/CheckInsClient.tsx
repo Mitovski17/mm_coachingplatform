@@ -348,6 +348,8 @@ function CheckinCard({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={src}
+                      loading="lazy"
+                      decoding="async"
                       alt={`Progress photo ${i + 1}`}
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />

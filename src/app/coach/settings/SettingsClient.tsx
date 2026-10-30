@@ -9,6 +9,7 @@ import {
 import { createClient } from '@/lib/supabase/client'
 import { updateCoachProfile, uploadCoachAvatar, signOut } from './actions'
 import { toast } from 'sonner'
+import { compressImage, AVATAR_MAX_EDGE } from '@/lib/compress-image'
 import type { CoachClientRow } from './page'
 import { useTheme } from '@/app/ThemeProvider'
 
@@ -259,7 +260,7 @@ function PersonalInfoContent({
     reader.readAsDataURL(file)
     setUploading(true)
     const fd = new FormData()
-    fd.append('avatar', file)
+    fd.append('avatar', await compressImage(file, AVATAR_MAX_EDGE, 0.85))
     const result = await uploadCoachAvatar(fd)
     setUploading(false)
     if (result.error) {

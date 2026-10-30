@@ -266,6 +266,8 @@ function CheckinCardItem({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={url}
+                  loading="lazy"
+                  decoding="async"
                   alt={`Photo ${i + 1}`}
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
@@ -385,6 +387,8 @@ function CheckinCardItem({
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={url}
+                        loading="lazy"
+                        decoding="async"
                         alt="Progress"
                         style={{
                           width: 80,

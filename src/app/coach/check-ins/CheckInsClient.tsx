@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { formatDistanceToNow } from 'date-fns'
 import { updateCheckinNotes, markCheckinReviewed } from './actions'
@@ -164,7 +165,7 @@ function CheckinCard({
 
   return (
     <>
-      {lightboxSrc && (
+      {lightboxSrc && createPortal(
         <div
           className="cx-backdrop fixed inset-0 z-50 flex items-center justify-center"
           style={{
@@ -190,7 +191,8 @@ function CheckinCard({
               boxShadow: 'var(--cx-shadow-lg)',
             }}
           />
-        </div>
+        </div>,
+        document.body,
       )}
 
       <div

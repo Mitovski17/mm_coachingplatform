@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { format } from 'date-fns'
 import type { Checkin, ProgressPhoto } from '../actions'
 
@@ -151,7 +152,7 @@ function PhotoModal({
   src: string
   onClose: () => void
 }) {
-  return (
+  return createPortal(
     <div
       onClick={onClose}
       className="fixed inset-0 flex items-center justify-center z-50"
@@ -164,7 +165,8 @@ function PhotoModal({
         style={{ maxWidth: '95vw', maxHeight: '95vh', borderRadius: 8 }}
         onClick={(e) => e.stopPropagation()}
       />
-    </div>
+    </div>,
+    document.body,
   )
 }
 

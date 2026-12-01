@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
 import { format } from 'date-fns'
 import type { BodyMetric, Checkin, ProgressPhoto } from '../actions'
@@ -411,7 +412,7 @@ export default function ProgressTab({
         )}
       </div>
 
-      {showCompare && selectedWithMeta.length === 2 && (
+      {showCompare && selectedWithMeta.length === 2 && createPortal(
         <div
           className="fixed inset-0 z-50 flex items-center justify-center"
           style={{ backgroundColor: 'rgba(0,0,0,0.9)', padding: 24 }}
@@ -443,7 +444,8 @@ export default function ProgressTab({
               </div>
             ))}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
 
       {/* Log Measurements modal */}
